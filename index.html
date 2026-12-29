@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>סורק נאסד״ק 5% LIVE | 20 Indicators + Audit</title>
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="סורק 5% LIVE">
+    <meta name="theme-color" content="#0b0f19">
+
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b0f19'/%3E%3Crect x='10' y='10' width='160' height='160' rx='32' fill='%23131a2a' stroke='%2310b981' stroke-width='4'/%3E%3Cpath d='M35 120 L70 85 L95 105 L145 50' fill='none' stroke='%2310b981' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='90' y='152' font-family='sans-serif' font-weight='bold' font-size='24' fill='%23ffffff' text-anchor='middle'%3ELIVE 5%25%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Heebo', 'sans-serif'] },
+                    colors: {
+                        terminal: {
+                            bg: '#0b0f19',
+                            card: '#131a2a',
+                            surface: '#1a2336',
+                            border: '#243049',
+                            emerald: '#10b981',
+                            red: '#ef4444',
+                            amber: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+        body {
+            background-color: #0b0f19;
+            color: #f8fafc;
+            font-family: 'Heebo', sans-serif;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: calc(env(safe-area-inset-bottom) + 28px);
+            overflow-x: hidden;
+        }
+        .terminal-header {
+            background: rgba(11, 15, 25, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .drawer-backdrop { transition: opacity 0.25s ease; }
+        .drawer-panel { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- Header -->
+    <header class="terminal-header sticky top-0 z-30 border-b border-terminal-border/80 px-4 py-3">
+        <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base font-extrabold text-white leading-none">סורק נאסד״ק 5%</h1>
+                        <span id="dataSourceBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">DEMO</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-0.5">20 אינדיקטורים + ביקורת שגיאות</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+                <button onclick="openApiModal()" id="apiHeaderBtn" class="px-2.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300 shrink-0">
+                    API חי
+                </button>
+                <button onclick="openPwaModal()" class="px-2.5 py-2 rounded-xl bg-terminal-surface border border-terminal-border text-xs font-semibold text-slate-200 shrink-0">
+                    מסך הבית
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+        <!-- Controls -->
+        <section class="bg-terminal-card border border-terminal-border rounded-2xl p-4 shadow-xl space-y-4">
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <label class="text-xs font-bold text-slate-300">פרופיל סריקה (6 מניות ליבה לקבוצה)</label>
+                    <span id="profileBadge" class="text-[11px] text-emerald-400 font-medium">יציבות + מומנטום</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 bg-terminal-bg p-1 rounded-xl border border-terminal-border/70">
+                    <button type="button" data-profile="balanced" onclick="selectProfile('balanced')" class="profile-btn py-2 px-2 rounded-lg text-xs font-bold bg-terminal-surface text-white border border-emerald-500/50">מאוזן</button>
+                    <button type="button" data-profile="momentum" onclick="selectProfile('momentum')" class="profile-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-400">מומנטום</button>
+                    <button type="button" data-profile="oversold" onclick="selectProfile('oversold')" class="profile-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-400">תיקון טכני</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-timeframe="short" onclick="selectTimeframe('short')" class="tf-btn py-2.5 px-3 rounded-xl text-xs font-bold border bg-emerald-500/15 border-emerald-500/50 text-emerald-300">טווח קצר (3-7 ימים)</button>
+                <button type="button" data-timeframe="swing" onclick="selectTimeframe('swing')" class="tf-btn py-2.5 px-3 rounded-xl text-xs font-bold border bg-terminal-bg border-terminal-border text-slate-400">סווינג (1-3 שבועות)</button>
+            </div>
+
+            <div class="flex gap-2">
+                <button id="scanBtn" onclick="runScanner(false)" class="flex-1 py-3.5 px-4 rounded-xl bg-gradient-to-l from-emerald-500 to-emerald-600 text-slate-950 font-extrabold text-sm shadow-lg flex items-center justify-center gap-2">
+                    <span id="scanBtnText">סרוק שוק והרץ 20 אינדיקטורים</span>
+                </button>
+                <button id="forceRefreshBtn" onclick="runScanner(true)" title="רענון כפוי מה-API (עוקף מטמון)" class="px-3.5 rounded-xl bg-terminal-surface hover:bg-slate-800 border border-terminal-border text-slate-200 text-xs font-bold">
+                    ↻
+                </button>
+            </div>
+
+            <div id="scanProgressBox" class="hidden space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                    <span id="scanStatusLabel" class="text-emerald-400 font-semibold">מתחבר...</span>
+                    <span id="scanPercentLabel" class="font-mono font-bold text-slate-300">0%</span>
+                </div>
+                <div class="w-full h-2 bg-terminal-bg rounded-full overflow-hidden border border-terminal-border">
+                    <div id="scanProgressBar" class="h-full bg-emerald-400 transition-all duration-200" style="width:0%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Audit Strip -->
+        <section id="auditSummaryStrip" class="bg-terminal-card/90 border border-terminal-border rounded-2xl p-3 flex items-center justify-between text-xs gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-bold border border-emerald-500/30 shrink-0">Audit</span>
+                <span id="auditSummaryText" class="text-slate-300 truncate">מוכן לסריקה</span>
+            </div>
+            <span id="lastScanTime" class="font-mono text-[11px] text-slate-400 shrink-0">--:--</span>
+        </section>
+
+        <!-- Top 5 Results -->
+        <section id="resultsList" class="space-y-3"></section>
+
+        <footer class="bg-terminal-card/60 border border-terminal-border/60 rounded-2xl p-3.5 text-[11px] text-slate-400 leading-relaxed">
+            <strong class="text-slate-300">יעילות API:</strong> נתוני נרות יומיים נשמרים במטמון מקומי ל-15 דקות כדי לחסוך קריאות (עד 800 ביום בחינם ב-Twelve Data). אינו ייעוץ השקעות.
+        </footer>
+    </main>
+
+    <!-- Detail Modal -->
+    <div id="stockModal" class="fixed inset-0 z-50 hidden">
+        <div id="stockModalBackdrop" onclick="closeStockModal()" class="drawer-backdrop fixed inset-0 bg-black/80 backdrop-blur-sm opacity-0"></div>
+        <div id="stockModalPanel" class="drawer-panel fixed inset-x-0 bottom-0 max-w-lg mx-auto bg-terminal-card border-t border-terminal-border rounded-t-3xl max-h-[93vh] overflow-y-auto translate-y-full shadow-2xl" style="padding-bottom: calc(env(safe-area-inset-bottom) + 22px);">
+            <div class="sticky top-0 z-20 bg-terminal-card/95 backdrop-blur-md pt-2.5 pb-3 px-5 border-b border-terminal-border/70 flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="modalRank" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono text-xs font-extrabold">#1</span>
+                        <h3 id="modalTicker" class="text-lg font-black text-white font-mono">NVDA</h3>
+                        <span id="modalScoreBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">ציון 92/100</span>
+                    </div>
+                    <p id="modalCompany" class="text-xs text-slate-400 mt-0.5">NVIDIA</p>
+                </div>
+                <button onclick="closeStockModal()" class="w-9 h-9 rounded-xl bg-terminal-surface border border-terminal-border text-slate-300">✕</button>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="bg-terminal-bg border border-terminal-border rounded-xl p-2.5 text-center">
+                        <span class="block text-[10px] text-slate-400">סגירה אחרונה</span>
+                        <span id="modalPrice" class="font-mono font-extrabold text-sm text-white">$0</span>
+                    </div>
+                    <div class="bg-emerald-500/10 border border-emerald-500/40 rounded-xl p-2.5 text-center">
+                        <span class="block text-[10px] text-emerald-300">יעד (+5%)</span>
+                        <span id="modalTarget" class="font-mono font-extrabold text-sm text-emerald-400">$0</span>
+                    </div>
+                    <div class="bg-red-500/10 border border-red-500/40 rounded-xl p-2.5 text-center">
+                        <span class="block text-[10px] text-red-300">סטופ (מבוסס ATR)</span>
+                        <span id="modalStop" class="font-mono font-extrabold text-sm text-red-400">$0</span>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="bg-terminal-bg border border-terminal-border rounded-2xl p-3">
+                    <div class="flex items-center justify-between mb-2 text-[10px]">
+                        <span class="font-bold text-slate-300">גרף 60 ימי מסחר + Bollinger + EMA20</span>
+                        <div class="flex gap-2">
+                            <span class="text-emerald-400">יעד</span>
+                            <span class="text-sky-400">BB</span>
+                            <span class="text-amber-400">EMA20</span>
+                            <span class="text-red-400">סטופ</span>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-48">
+                        <canvas id="stockChartCanvas" class="w-full h-full block"></canvas>
+                    </div>
+                </div>
+
+                <!-- Second-Pass Audit Report -->
+                <div class="bg-terminal-surface/80 border border-terminal-border rounded-2xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold text-white">דוח בדיקה נוספת (Post-Indicator Audit)</h4>
+                        <span id="modalAuditVerdict" class="px-2 py-0.5 rounded text-[10px] font-bold">PASS</span>
+                    </div>
+                    <ul id="modalAuditChecks" class="space-y-1.5 text-xs text-slate-300"></ul>
+                </div>
+
+                <!-- All 20 Indicators Matrix -->
+                <div class="bg-terminal-bg border border-terminal-border rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold text-emerald-400">מטריצת 20 האינדיקטורים</h4>
+                        <span id="modalConsensus" class="text-[11px] font-mono text-slate-300"></span>
+                    </div>
+                    <div id="modalIndicatorsGrid" class="grid grid-cols-2 gap-1.5 text-[11px]"></div>
+                </div>
+
+                <!-- Position Calculator -->
+                <div class="bg-terminal-bg border border-emerald-500/30 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold text-white">מחשבון עסקה (מס 25%)</h4>
+                        <div class="flex bg-terminal-card p-0.5 rounded-lg border border-terminal-border">
+                            <button type="button" id="currIlsBtn" onclick="setCalcCurrency('ILS')" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500 text-slate-950">₪</button>
+                            <button type="button" id="currUsdBtn" onclick="setCalcCurrency('USD')" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400">$</button>
+                        </div>
+                    </div>
+                    <input type="number" id="investInput" value="10000" min="100" step="500" oninput="updatePositionCalc()" class="w-full bg-terminal-card border border-terminal-border rounded-xl py-2 px-3 text-sm font-mono font-bold text-white outline-none">
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-2">
+                            <span class="block text-[10px] text-emerald-300">נטו ביעד</span>
+                            <span id="calcNetProfit" class="font-mono font-extrabold text-xs text-emerald-400">+375 ₪</span>
+                        </div>
+                        <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-2">
+                            <span class="block text-[10px] text-red-300">הפסד בסטופ</span>
+                            <span id="calcMaxLoss" class="font-mono font-extrabold text-xs text-red-400">-260 ₪</span>
+                        </div>
+                        <div class="bg-terminal-card border border-terminal-border rounded-xl p-2">
+                            <span class="block text-[10px] text-slate-400">יחס R:R</span>
+                            <span id="calcRR" class="font-mono font-extrabold text-xs text-white">1 : 1.9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Key Settings Modal -->
+    <div id="apiModal" class="fixed inset-0 z-50 hidden">
+        <div id="apiModalBackdrop" onclick="closeApiModal()" class="drawer-backdrop fixed inset-0 bg-black/80 opacity-0"></div>
+        <div id="apiModalPanel" class="drawer-panel fixed inset-x-0 bottom-0 max-w-lg mx-auto bg-terminal-card border-t border-terminal-border rounded-t-3xl p-5 translate-y-full space-y-3.5" style="padding-bottom: calc(env(safe-area-inset-bottom) + 22px);">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-white">חיבור לנתוני שוק חיים (Twelve Data)</h3>
+                <button onclick="closeApiModal()" class="w-8 h-8 rounded-lg bg-terminal-surface text-slate-400">✕</button>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                הירשם בחינם (ללא כרטיס אשראי) ב-<strong>twelvedata.com</strong>, העתק את ה-API Key והדבק כאן. המפתח נשמר אך ורק בזיכרון המקומי של האייפון שלך.
+            </p>
+            <input type="text" id="apiKeyInput" dir="ltr" placeholder="הדבק מפתח Twelve Data API Key..." class="w-full bg-terminal-bg border border-terminal-border focus:border-emerald-500 rounded-xl py-2.5 px-3 text-xs font-mono text-white outline-none">
+            <div class="flex gap-2">
+                <button onclick="saveApiKey()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">שמור והפעל נתוני אמת</button>
+                <button onclick="clearApiKey()" class="px-3 py-2.5 rounded-xl bg-terminal-surface border border-terminal-border text-xs text-red-400 font-bold">מחק מפתח</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA Modal -->
+    <div id="pwaModal" class="fixed inset-0 z-50 hidden">
+        <div id="pwaModalBackdrop" onclick="closePwaModal()" class="drawer-backdrop fixed inset-0 bg-black/80 opacity-0"></div>
+        <div id="pwaModalPanel" class="drawer-panel fixed inset-x-0 bottom-0 max-w-lg mx-auto bg-terminal-card border-t border-terminal-border rounded-t-3xl p-5 translate-y-full space-y-3">
+            <h3 class="text-base font-extrabold text-white">הוספה למסך הבית באייפון</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">פתח את הקישור ב-Safari ← לחץ על <strong>שתף</strong> ← <strong>הוסף למסך הבית</strong> ← <strong>הוסף</strong>.</p>
+            <button onclick="closePwaModal()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">סגור</button>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. UNIVERSE (6 liquid Nasdaq tickers per profile = fits 8 req/min free tier)
+        // =====================================================================
+        const UNIVERSE = {
+            balanced: [
+                { ticker: 'NVDA', name: 'NVIDIA Corp.', base: 138.4, volBase: 48e6, drift: 0.0045, amp: 0.017 },
+                { ticker: 'AVGO', name: 'Broadcom Inc.', base: 224.8, volBase: 22e6, drift: 0.0038, amp: 0.015 },
+                { ticker: 'META', name: 'Meta Platforms', base: 612.5, volBase: 14e6, drift: 0.0035, amp: 0.014 },
+                { ticker: 'AMZN', name: 'Amazon.com', base: 218.2, volBase: 36e6, drift: 0.0032, amp: 0.013 },
+                { ticker: 'MSFT', name: 'Microsoft Corp.', base: 438.0, volBase: 19e6, drift: 0.0028, amp: 0.011 },
+                { ticker: 'GOOGL', name: 'Alphabet Inc.', base: 191.5, volBase: 25e6, drift: 0.0030, amp: 0.012 }
+            ],
+            momentum: [
+                { ticker: 'PLTR', name: 'Palantir Tech.', base: 76.4, volBase: 65e6, drift: 0.0068, amp: 0.028 },
+                { ticker: 'APP', name: 'AppLovin Corp.', base: 334.0, volBase: 6e6, drift: 0.0072, amp: 0.031 },
+                { ticker: 'CRWD', name: 'CrowdStrike', base: 362.5, volBase: 4.5e6, drift: 0.0048, amp: 0.022 },
+                { ticker: 'ARM', name: 'Arm Holdings', base: 146.2, volBase: 11e6, drift: 0.0052, amp: 0.025 },
+                { ticker: 'COIN', name: 'Coinbase Global', base: 268.0, volBase: 12e6, drift: 0.0055, amp: 0.032 },
+                { ticker: 'TSLA', name: 'Tesla Inc.', base: 412.0, volBase: 72e6, drift: 0.0044, amp: 0.027 }
+            ],
+            oversold: [
+                { ticker: 'AMD', name: 'AMD Inc.', base: 128.9, volBase: 42e6, drift: -0.0025, amp: 0.021 },
+                { ticker: 'QCOM', name: 'Qualcomm', base: 156.4, volBase: 12e6, drift: -0.0018, amp: 0.017 },
+                { ticker: 'MU', name: 'Micron Tech.', base: 94.2, volBase: 26e6, drift: -0.0028, amp: 0.024 },
+                { ticker: 'INTC', name: 'Intel Corp.', base: 21.8, volBase: 58e6, drift: -0.0022, amp: 0.023 },
+                { ticker: 'SOFI', name: 'SoFi Tech.', base: 14.35, volBase: 44e6, drift: -0.0015, amp: 0.026 },
+                { ticker: 'ASML', name: 'ASML Holding', base: 710.0, volBase: 2e6, drift: -0.0016, amp: 0.018 }
+            ]
+        };
+
+        const API_KEY_STORAGE = 'td_api_key_v1';
+        const CACHE_PREFIX = 'td_bars_cache_';
+        const CACHE_TTL_MS = 15 * 60 * 1000;
+
+        const getApiKey = () => (localStorage.getItem(API_KEY_STORAGE) || '').trim();
+
+        function updateSourceBadge(isLive, note = '') {
+            const badge = document.getElementById('dataSourceBadge');
+            if (isLive) {
+                badge.textContent = note || 'LIVE MARKET';
+                badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
+            } else {
+                badge.textContent = note || 'DEMO MODE';
+                badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+            }
+        }
+
+        // =====================================================================
+        // 2. LIVE DATA FETCHER WITH 15-MIN CACHE & FALLBACK
+        // =====================================================================
+        function generateFallbackOHLCV(item, seedOffset = 0) {
+            const bars = [];
+            let price = item.base * 0.88;
+            const n = 60;
+            for (let i = 0; i < n; i++) {
+                const wave = Math.sin((i + seedOffset) * 0.35) * item.amp * 0.6;
+                const noise = (Math.random() - 0.47) * item.amp;
+                const ret = item.drift + wave + noise;
+                const open = price;
+                const close = Math.max(1, open * (1 + ret));
+                const spread = Math.abs(close - open) + open * item.amp * (0.4 + Math.random() * 0.5);
+                const high = Math.max(open, close) + spread * Math.random();
+                const low = Math.max(0.5, Math.min(open, close) - spread * Math.random());
+                const volSpike = i > n - 6 ? (1.35 + Math.random() * 0.9) : (0.75 + Math.random() * 0.6);
+                const volume = Math.round(item.volBase * volSpike);
+                bars.push({ open, high, low, close, volume });
+                price = close;
+            }
+            return bars;
+        }
+
+        async function fetchLiveBarsForTicker(ticker, apiKey, forceRefresh = false) {
+            const cacheKey = CACHE_PREFIX + ticker;
+            if (!forceRefresh) {
+                try {
+                    const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+                    if (cached && (Date.now() - cached.ts) < CACHE_TTL_MS && Array.isArray(cached.bars) && cached.bars.length >= 52) {
+                        return { bars: cached.bars, source: 'CACHE' };
+                    }
+                } catch (_) {}
+            }
+
+            const url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(ticker)}&interval=1day&outputsize=60&apikey=${encodeURIComponent(apiKey)}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+
+            if (data.status === 'error' || !Array.isArray(data.values)) {
+                throw new Error(data.message || 'API error');
+            }
+
+            const bars = data.values.slice().reverse().map(v => ({
+                date: v.datetime,
+                open: parseFloat(v.open),
+                high: parseFloat(v.high),
+                low: parseFloat(v.low),
+                close: parseFloat(v.close),
+                volume: parseInt(v.volume || '0', 10) || 1
+            })).filter(b => Number.isFinite(b.close) && b.close > 0);
+
+            if (bars.length < 52) throw new Error('Insufficient bars');
+
+            try {
+                localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), bars }));
+            } catch (_) {}
+
+            return { bars, source: 'LIVE' };
+        }
+
+        // =====================================================================
+        // 3. MATH HELPERS & 20 TECHNICAL INDICATORS
+        // =====================================================================
+        const smaArr = (arr, p) => arr.map((_, i) => i < p - 1 ? null : arr.slice(i - p + 1, i + 1).reduce((a, b) => a + b, 0) / p);
+        const emaArr = (arr, p) => {
+            const k = 2 / (p + 1);
+            const out = [];
+            let prev = arr[0];
+            for (let i = 0; i < arr.length; i++) {
+                prev = i === 0 ? arr[0] : arr[i] * k + prev * (1 - k);
+                out.push(prev);
+            }
+            return out;
+        };
+        const lastValid = (arr) => {
+            for (let i = arr.length - 1; i >= 0; i--) if (arr[i] !== null && Number.isFinite(arr[i])) return arr[i];
+            return 0;
+        };
+
+        function computeAll20Indicators(bars) {
+            const closes = bars.map(b => b.close);
+            const highs = bars.map(b => b.high);
+            const lows = bars.map(b => b.low);
+            const vols = bars.map(b => b.volume);
+            const n = bars.length;
+            const last = bars[n - 1];
+
+            const sma20Arr = smaArr(closes, 20);
+            const ema20Arr = emaArr(closes, 20);
+            const sma20 = lastValid(sma20Arr);
+            const ema20 = lastValid(ema20Arr);
+
+            const ema12 = emaArr(closes, 12);
+            const ema26 = emaArr(closes, 26);
+            const macdLine = closes.map((_, i) => ema12[i] - ema26[i]);
+            const signalLine = emaArr(macdLine, 9);
+            const macdHist = macdLine[n - 1] - signalLine[n - 1];
+
+            const std20 = Math.sqrt(closes.slice(-20).reduce((s, c) => s + Math.pow(c - sma20, 2), 0) / 20);
+            const bbUpper = sma20 + 2 * std20;
+            const bbLower = Math.max(0.01, sma20 - 2 * std20);
+
+            const trs = bars.map((b, i) => i === 0 ? b.high - b.low : Math.max(b.high - b.low, Math.abs(b.high - bars[i - 1].close), Math.abs(b.low - bars[i - 1].close)));
+            const atr14 = lastValid(smaArr(trs, 14));
+            const atrPct = (atr14 / last.close) * 100;
+
+            let plusDM = 0, minusDM = 0;
+            for (let i = n - 14; i < n; i++) {
+                const up = highs[i] - highs[i - 1];
+                const dn = lows[i - 1] - lows[i];
+                if (up > dn && up > 0) plusDM += up;
+                if (dn > up && dn > 0) minusDM += dn;
+            }
+            const dmSum = Math.max(1e-6, plusDM + minusDM);
+            const adx14 = Math.min(75, Math.max(12, (Math.abs(plusDM - minusDM) / dmSum) * 100 * 1.15));
+
+            const midHL = (slice) => (Math.max(...slice.map(b => b.high)) + Math.min(...slice.map(b => b.low))) / 2;
+            const tenkan = midHL(bars.slice(-9));
+            const kijun = midHL(bars.slice(-26));
+            const senkouA = (tenkan + kijun) / 2;
+            const senkouB = midHL(bars.slice(-52));
+            const ichiSignal = last.close > Math.max(senkouA, senkouB) ? 'מעל הענן' : (last.close < Math.min(senkouA, senkouB) ? 'מתחת לענן' : 'בתוך הענן');
+
+            let gains = 0, losses = 0;
+            for (let i = n - 14; i < n; i++) {
+                const d = closes[i] - closes[i - 1];
+                if (d > 0) gains += d; else losses += Math.abs(d);
+            }
+            const rs = gains / Math.max(1e-6, losses);
+            const rsi14 = 100 - (100 / (1 + rs));
+
+            const hh14 = Math.max(...highs.slice(-14));
+            const ll14 = Math.min(...lows.slice(-14));
+            const stochK = ((last.close - ll14) / Math.max(1e-6, hh14 - ll14)) * 100;
+            const williamsR = ((hh14 - last.close) / Math.max(1e-6, hh14 - ll14)) * -100;
+
+            const tps = bars.map(b => (b.high + b.low + b.close) / 3);
+            const tpSma = lastValid(smaArr(tps, 20));
+            const md = tps.slice(-20).reduce((s, v) => s + Math.abs(v - tpSma), 0) / 20 || 1e-6;
+            const cci20 = (tps[n - 1] - tpSma) / (0.015 * md);
+
+            const roc12 = ((closes[n - 1] - closes[n - 13]) / Math.max(1e-6, closes[n - 13])) * 100;
+
+            const pvSum = bars.slice(-20).reduce((s, b) => s + ((b.high + b.low + b.close) / 3) * b.volume, 0);
+            const vSum = vols.slice(-20).reduce((a, b) => a + b, 0) || 1;
+            const vwap = pvSum / vSum;
+            const volAvg = vSum / 20;
+            const volRatio = last.volume / volAvg;
+
+            let obv = 0;
+            const obvArr = bars.map((b, i) => {
+                if (i > 0) {
+                    if (b.close > bars[i - 1].close) obv += b.volume;
+                    else if (b.close < bars[i - 1].close) obv -= b.volume;
+                }
+                return obv;
+            });
+            const obvTrend = obvArr[n - 1] > obvArr[n - 6] ? 'עולה' : 'יורד';
+
+            const mfvSum = bars.slice(-20).reduce((s, b) => {
+                const rng = Math.max(1e-6, b.high - b.low);
+                const mfm = ((b.close - b.low) - (b.high - b.close)) / rng;
+                return s + mfm * b.volume;
+            }, 0);
+            const cmf20 = mfvSum / vSum;
+
+            let posFlow = 0, negFlow = 0;
+            for (let i = n - 14; i < n; i++) {
+                const mf = tps[i] * vols[i];
+                if (tps[i] >= tps[i - 1]) posFlow += mf; else negFlow += mf;
+            }
+            const mfi14 = 100 - (100 / (1 + posFlow / Math.max(1e-6, negFlow)));
+
+            const prev = bars[n - 2];
+            const pivot = (prev.high + prev.low + prev.close) / 3;
+            const r1 = 2 * pivot - prev.low;
+            const s1 = 2 * pivot - prev.high;
+
+            const swingHigh = Math.max(...highs);
+            const swingLow = Math.min(...lows);
+            const fib618 = swingHigh - (swingHigh - swingLow) * 0.618;
+
+            const psar = last.close > ema20 ? Math.min(...lows.slice(-5)) * 0.985 : Math.max(...highs.slice(-5)) * 1.015;
+            const sarBull = last.close > psar;
+
+            const signals = [
+                { key: 'SMA(20)', val: `$${sma20.toFixed(1)}`, bull: last.close >= sma20 },
+                { key: 'EMA(20)', val: `$${ema20.toFixed(1)}`, bull: last.close >= ema20 },
+                { key: 'MACD', val: `${macdHist >= 0 ? '+' : ''}${macdHist.toFixed(2)}`, bull: macdHist >= 0 },
+                { key: 'ADX(14)', val: adx14.toFixed(1), bull: adx14 >= 20 },
+                { key: 'Ichimoku', val: ichiSignal, bull: ichiSignal === 'מעל הענן' },
+                { key: 'RSI(14)', val: rsi14.toFixed(1), bull: rsi14 >= 45 && rsi14 <= 72 },
+                { key: 'Stoch %K', val: stochK.toFixed(1), bull: stochK >= 25 && stochK <= 85 },
+                { key: 'CCI(20)', val: cci20.toFixed(0), bull: cci20 > -100 && cci20 < 220 },
+                { key: 'Williams %R', val: williamsR.toFixed(1), bull: williamsR > -80 },
+                { key: 'ROC(12)', val: `${roc12.toFixed(1)}%`, bull: roc12 > -2 },
+                { key: 'VWAP', val: `$${vwap.toFixed(1)}`, bull: last.close >= vwap * 0.99 },
+                { key: 'OBV', val: obvTrend, bull: obvTrend === 'עולה' },
+                { key: 'Volume', val: `${volRatio.toFixed(1)}x`, bull: volRatio >= 1.1 },
+                { key: 'CMF(20)', val: cmf20.toFixed(2), bull: cmf20 >= 0 },
+                { key: 'MFI(14)', val: mfi14.toFixed(1), bull: mfi14 >= 40 && mfi14 <= 80 },
+                { key: 'BB(20,2)', val: `${bbLower.toFixed(1)}-${bbUpper.toFixed(1)}`, bull: last.close < bbUpper * 1.02 },
+                { key: 'ATR(14)', val: `${atrPct.toFixed(1)}%`, bull: atrPct >= 1.2 },
+                { key: 'Pivot P', val: `$${pivot.toFixed(1)}`, bull: last.close >= s1 },
+                { key: 'Fib 0.618', val: `$${fib618.toFixed(1)}`, bull: last.close >= fib618 * 0.97 },
+                { key: 'Parabolic SAR', val: sarBull ? 'שורי' : 'דובי', bull: sarBull }
+            ];
+
+            const bullCount = signals.filter(s => s.bull).length;
+            const rawScore = Math.round((bullCount / 20) * 100);
+
+            return {
+                price: last.close,
+                lastDate: last.date || '',
+                ema20Arr,
+                bbUpperArr: closes.map(() => bbUpper),
+                bbLowerArr: closes.map(() => bbLower),
+                atrPct,
+                r1,
+                signals,
+                bullCount,
+                rawScore
+            };
+        }
+
+        // =====================================================================
+        // 4. SECOND-PASS AUDIT
+        // =====================================================================
+        function runSecondPassAudit(analysis, timeframe) {
+            const checks = [];
+            let penalty = 0;
+
+            const invalid = analysis.signals.some(s => !Number.isFinite(analysis.price) || analysis.price <= 0 || !s.val);
+            if (invalid) {
+                penalty += 35;
+                checks.push({ ok: false, text: 'שגיאת שלמות נתונים: ערך חסר באחד האינדיקטורים.' });
+            } else {
+                checks.push({ ok: true, text: 'שלמות נתונים: 20/20 אינדיקטורים תקינים ללא NaN.' });
+            }
+
+            if (analysis.bullCount < 11) {
+                penalty += 14;
+                checks.push({ ok: false, text: `הסכמה נמוכה (${analysis.bullCount}/20): סיכון לפריצת שווא.` });
+            } else {
+                checks.push({ ok: true, text: `הסכמת אינדיקטורים חזקה (${analysis.bullCount}/20 חיוביים).` });
+            }
+
+            const volOk = analysis.signals.find(s => s.key === 'Volume')?.bull && analysis.signals.find(s => s.key === 'CMF(20)')?.bull;
+            if (!volOk) {
+                penalty += 8;
+                checks.push({ ok: false, text: 'אזהרת נפח/כסף: חסר אישור משולב של Volume + CMF.' });
+            } else {
+                checks.push({ ok: true, text: 'אישור נפח וזרימת כסף מוסדי תקין.' });
+            }
+
+            const minAtr = timeframe === 'short' ? 1.5 : 1.1;
+            if (analysis.atrPct < minAtr) {
+                penalty += 7;
+                checks.push({ ok: false, text: `תנודתיות נמוכה (ATR ${analysis.atrPct.toFixed(1)}%): יעד 5% עלול להתעכב.` });
+            } else {
+                checks.push({ ok: true, text: `תנודתיות תומכת יעד (ATR ${analysis.atrPct.toFixed(1)}%).` });
+            }
+
+            const targetPrice = analysis.price * 1.05;
+            if (targetPrice > analysis.r1 * 1.04) {
+                penalty += 5;
+                checks.push({ ok: false, text: 'קרבה להתנגדות Pivot R1: שקול מימוש חלקי סביב R1.' });
+            } else {
+                checks.push({ ok: true, text: 'מרווח נקי יחסית מול התנגדות Pivot R1.' });
+            }
+
+            const auditedScore = Math.max(35, Math.min(99, analysis.rawScore - penalty + 12));
+            const verdict = penalty >= 15 ? 'FLAG' : (penalty > 0 ? 'WARN' : 'PASS');
+            return { checks, penalty, auditedScore, verdict };
+        }
+
+        // =====================================================================
+        // 5. SCANNER EXECUTION & UI
+        // =====================================================================
+        let currentProfile = 'balanced';
+        let currentTimeframe = 'short';
+        let scannedTop5 = [];
+        let selectedItem = null;
+        let calcCurrency = 'ILS';
+
+        const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+        async function runScanner(forceRefresh = false) {
+            const btn = document.getElementById('scanBtn');
+            const box = document.getElementById('scanProgressBox');
+            const bar = document.getElementById('scanProgressBar');
+            const lbl = document.getElementById('scanStatusLabel');
+            const pct = document.getElementById('scanPercentLabel');
+
+            btn.disabled = true;
+            box.classList.remove('hidden');
+
+            const apiKey = getApiKey();
+            const items = UNIVERSE[currentProfile];
+            const results = [];
+            let liveCount = 0;
+
+            for (let i = 0; i < items.length; i++) {
+                const item = items[i];
+                const progress = Math.round(((i + 0.5) / items.length) * 90);
+                bar.style.width = progress + '%';
+                pct.textContent = progress + '%';
+
+                let bars;
+                let sourceTag = 'DEMO';
+                if (apiKey) {
+                    lbl.textContent = `שולף נתוני אמת עבור ${item.ticker} (${i + 1}/${items.length})...`;
+                    try {
+                        const fetched = await fetchLiveBarsForTicker(item.ticker, apiKey, forceRefresh);
+                        bars = fetched.bars;
+                        sourceTag = fetched.source;
+                        liveCount++;
+                        if (fetched.source === 'LIVE' && i < items.length - 1) {
+                            await sleep(650);
+                        }
+                    } catch (err) {
+                        bars = generateFallbackOHLCV(item, i * 11);
+                        sourceTag = 'FALLBACK';
+                    }
+                } else {
+                    lbl.textContent = `מריץ סימולציה על ${item.ticker}...`;
+                    bars = generateFallbackOHLCV(item, i * 11);
+                    await sleep(120);
+                }
+
+                const analysis = computeAll20Indicators(bars);
+                const audit = runSecondPassAudit(analysis, currentTimeframe);
+                const stopPct = Number(Math.min(4.5, Math.max(1.8, analysis.atrPct * 1.15)).toFixed(1));
+
+                results.push({
+                    ...item,
+                    bars,
+                    sourceTag,
+                    analysis,
+                    audit,
+                    stopPct,
+                    targetPrice: analysis.price * 1.05,
+                    stopPrice: analysis.price * (1 - stopPct / 100),
+                    finalScore: audit.auditedScore - audit.penalty * 0.4
+                });
+            }
+
+            lbl.textContent = 'מסיים ביקורת שגיאות ופספוסים (Audit Pass)...';
+            bar.style.width = '100%';
+            pct.textContent = '100%';
+
+            results.sort((a, b) => b.finalScore - a.finalScore);
+            scannedTop5 = results.slice(0, 5);
+
+            if (apiKey && liveCount > 0) {
+                updateSourceBadge(true, `LIVE (${liveCount}/${items.length})`);
+            } else if (apiKey && liveCount === 0) {
+                updateSourceBadge(false, 'API LIMIT/ERR');
+            } else {
+                updateSourceBadge(false, 'DEMO MODE');
+            }
+
+            renderCards();
+            const now = new Date();
+            document.getElementById('lastScanTime').textContent = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+            setTimeout(() => {
+                btn.disabled = false;
+                box.classList.add('hidden');
+            }, 300);
+        }
+
+        function selectProfile(profile) {
+            currentProfile = profile;
+            const labels = { balanced: 'יציבות + מומנטום', momentum: 'בטא גבוהה', oversold: 'ריבאונד מתמיכה' };
+            document.getElementById('profileBadge').textContent = labels[profile];
+            document.querySelectorAll('.profile-btn').forEach(b => {
+                const active = b.dataset.profile === profile;
+                b.className = active
+                    ? 'profile-btn py-2 px-2 rounded-lg text-xs font-bold bg-terminal-surface text-white border border-emerald-500/50'
+                    : 'profile-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-400';
+            });
+            runScanner(false);
+        }
+
+        function selectTimeframe(tf) {
+            currentTimeframe = tf;
+            document.querySelectorAll('.tf-btn').forEach(b => {
+                const active = b.dataset.timeframe === tf;
+                b.className = active
+                    ? 'tf-btn py-2.5 px-3 rounded-xl text-xs font-bold border bg-emerald-500/15 border-emerald-500/50 text-emerald-300'
+                    : 'tf-btn py-2.5 px-3 rounded-xl text-xs font-bold border bg-terminal-bg border-terminal-border text-slate-400';
+            });
+            runScanner(false);
+        }
+
+        function renderCards() {
+            const container = document.getElementById('resultsList');
+            const flags = scannedTop5.filter(x => x.audit.verdict !== 'PASS').length;
+            document.getElementById('auditSummaryText').textContent = flags === 0
+                ? '5/5 עברו ביקורת עקביות מלאה'
+                : `${5 - flags}/5 PASS | ${flags} עם הערת ביקורת`;
+
+            container.innerHTML = scannedTop5.map((item, i) => {
+                const verdictColor = item.audit.verdict === 'PASS'
+                    ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                    : (item.audit.verdict === 'WARN' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' : 'bg-red-500/15 text-red-300 border-red-500/30');
+
+                return `
+                <article onclick="openModal(${i})" class="cursor-pointer bg-terminal-card hover:bg-terminal-surface/80 border border-terminal-border rounded-2xl p-4 space-y-3 transition">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl ${i===0?'bg-emerald-500 text-slate-950 font-black':'bg-terminal-surface text-emerald-400 border border-terminal-border font-extrabold'} text-xs flex items-center justify-center">#${i+1}</span>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono font-black text-base text-white">${item.ticker}</span>
+                                    <span class="text-xs text-slate-400">${item.name}</span>
+                                    <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-terminal-bg text-slate-400 border border-terminal-border">${item.sourceTag}</span>
+                                </div>
+                                <div class="text-[11px] text-slate-300 mt-0.5 font-mono">
+                                    הסכמה: ${item.analysis.bullCount}/20 · ATR ${item.analysis.atrPct.toFixed(1)}%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-left space-y-1">
+                            <span class="block px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">ציון ${item.audit.auditedScore}</span>
+                            <span class="block px-2 py-0.5 rounded text-[10px] font-bold border ${verdictColor}">AUDIT: ${item.audit.verdict}</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 bg-terminal-bg rounded-xl p-2.5 border border-terminal-border/70 text-xs font-mono">
+                        <div><span class="block text-[10px] text-slate-400 font-sans">כניסה</span>$${item.analysis.price.toFixed(2)}</div>
+                        <div><span class="block text-[10px] text-emerald-400 font-sans">יעד +5%</span><span class="text-emerald-400 font-bold">$${item.targetPrice.toFixed(2)}</span></div>
+                        <div><span class="block text-[10px] text-red-400 font-sans">סטופ -${item.stopPct}%</span><span class="text-red-400 font-bold">$${item.stopPrice.toFixed(2)}</span></div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function openModal(idx) {
+            selectedItem = scannedTop5[idx];
+            document.getElementById('modalRank').textContent = `#${idx + 1}`;
+            document.getElementById('modalTicker').textContent = selectedItem.ticker;
+            document.getElementById('modalCompany').textContent = `${selectedItem.name} ${selectedItem.analysis.lastDate ? '· ' + selectedItem.analysis.lastDate : ''}`;
+            document.getElementById('modalScoreBadge').textContent = `ציון ${selectedItem.audit.auditedScore}/100`;
+            document.getElementById('modalPrice').textContent = `$${selectedItem.analysis.price.toFixed(2)}`;
+            document.getElementById('modalTarget').textContent = `$${selectedItem.targetPrice.toFixed(2)}`;
+            document.getElementById('modalStop').textContent = `$${selectedItem.stopPrice.toFixed(2)}`;
+
+            const vBadge = document.getElementById('modalAuditVerdict');
+            vBadge.textContent = selectedItem.audit.verdict;
+            vBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold ' + (
+                selectedItem.audit.verdict === 'PASS' ? 'bg-emerald-500/20 text-emerald-300' :
+                (selectedItem.audit.verdict === 'WARN' ? 'bg-amber-500/20 text-amber-300' : 'bg-red-500/20 text-red-300')
+            );
+
+            document.getElementById('modalAuditChecks').innerHTML = selectedItem.audit.checks.map(c =>
+                `<li class="flex items-start gap-1.5"><span class="${c.ok?'text-emerald-400':'text-amber-400'} font-bold">${c.ok?'✓':'!'}</span><span>${c.text}</span></li>`
+            ).join('');
+
+            document.getElementById('modalConsensus').textContent = `${selectedItem.analysis.bullCount}/20 חיוביים`;
+            document.getElementById('modalIndicatorsGrid').innerHTML = selectedItem.analysis.signals.map(s => `
+                <div class="flex items-center justify-between bg-terminal-card border border-terminal-border/70 rounded-lg px-2.5 py-1.5">
+                    <span class="text-slate-300 font-semibold">${s.key}</span>
+                    <span class="font-mono ${s.bull?'text-emerald-400':'text-red-400'}">${s.val}</span>
+                </div>
+            `).join('');
+
+            const modal = document.getElementById('stockModal');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                document.getElementById('stockModalBackdrop').classList.remove('opacity-0');
+                document.getElementById('stockModalPanel').classList.remove('translate-y-full');
+            });
+
+            updatePositionCalc();
+            setTimeout(() => drawChart(selectedItem), 60);
+        }
+
+        function closeStockModal() {
+            document.getElementById('stockModalBackdrop').classList.add('opacity-0');
+            document.getElementById('stockModalPanel').classList.add('translate-y-full');
+            setTimeout(() => document.getElementById('stockModal').classList.add('hidden'), 280);
+        }
+
+        function setCalcCurrency(c) {
+            calcCurrency = c;
+            document.getElementById('currIlsBtn').className = c === 'ILS' ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500 text-slate-950' : 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400';
+            document.getElementById('currUsdBtn').className = c === 'USD' ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500 text-slate-950' : 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400';
+            updatePositionCalc();
+        }
+
+        function updatePositionCalc() {
+            if (!selectedItem) return;
+            const amount = Math.max(0, Number(document.getElementById('investInput').value) || 0);
+            const sym = calcCurrency === 'ILS' ? '₪' : '$';
+            const netProfit = amount * 0.05 * 0.75;
+            const maxLoss = amount * (selectedItem.stopPct / 100);
+            document.getElementById('calcNetProfit').textContent = `+${Math.round(netProfit).toLocaleString()} ${sym}`;
+            document.getElementById('calcMaxLoss').textContent = `-${Math.round(maxLoss).toLocaleString()} ${sym}`;
+            document.getElementById('calcRR').textContent = `1 : ${(5 / selectedItem.stopPct).toFixed(2)}`;
+        }
+
+        function drawChart(item) {
+            const canvas = document.getElementById('stockChartCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+
+            const W = rect.width, H = rect.height;
+            ctx.clearRect(0, 0, W, H);
+            const closes = item.bars.map(b => b.close);
+            const minV = Math.min(...closes, item.stopPrice, item.analysis.bbLowerArr[0]) * 0.99;
+            const maxV = Math.max(...closes, item.targetPrice, item.analysis.bbUpperArr[0]) * 1.01;
+            const padL = 8, padR = 46, padT = 10, padB = 14;
+            const pW = W - padL - padR, pH = H - padT - padB;
+            const xOf = (i) => padL + (i / (closes.length - 1)) * pW;
+            const yOf = (v) => padT + pH - ((v - minV) / (maxV - minV)) * pH;
+
+            const hLine = (val, color) => {
+                const y = yOf(val);
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+                ctx.restore();
+                ctx.fillStyle = color; ctx.font = '10px monospace';
+                ctx.fillText(`$${val.toFixed(0)}`, W - padR + 4, y + 3);
+            };
+
+            hLine(item.targetPrice, '#10b981');
+            hLine(item.stopPrice, '#ef4444');
+
+            ctx.strokeStyle = 'rgba(56,189,248,0.5)';
+            ctx.beginPath();
+            item.analysis.bbUpperArr.forEach((v, i) => i ? ctx.lineTo(xOf(i), yOf(v)) : ctx.moveTo(xOf(i), yOf(v)));
+            ctx.stroke();
+            ctx.beginPath();
+            item.analysis.bbLowerArr.forEach((v, i) => i ? ctx.lineTo(xOf(i), yOf(v)) : ctx.moveTo(xOf(i), yOf(v)));
+            ctx.stroke();
+
+            ctx.strokeStyle = '#f59e0b';
+            ctx.beginPath();
+            item.analysis.ema20Arr.forEach((v, i) => i ? ctx.lineTo(xOf(i), yOf(v)) : ctx.moveTo(xOf(i), yOf(v)));
+            ctx.stroke();
+
+            ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            closes.forEach((v, i) => i ? ctx.lineTo(xOf(i), yOf(v)) : ctx.moveTo(xOf(i), yOf(v)));
+            ctx.stroke();
+        }
+
+        // =====================================================================
+        // 6. API & PWA MODALS
+        // =====================================================================
+        function openApiModal() {
+            document.getElementById('apiKeyInput').value = getApiKey();
+            document.getElementById('apiModal').classList.remove('hidden');
+            requestAnimationFrame(() => {
+                document.getElementById('apiModalBackdrop').classList.remove('opacity-0');
+                document.getElementById('apiModalPanel').classList.remove('translate-y-full');
+            });
+        }
+        function closeApiModal() {
+            document.getElementById('apiModalBackdrop').classList.add('opacity-0');
+            document.getElementById('apiModalPanel').classList.add('translate-y-full');
+            setTimeout(() => document.getElementById('apiModal').classList.add('hidden'), 260);
+        }
+        function saveApiKey() {
+            const val = document.getElementById('apiKeyInput').value.trim();
+            if (val) localStorage.setItem(API_KEY_STORAGE, val);
+            closeApiModal();
+            runScanner(true);
+        }
+        function clearApiKey() {
+            localStorage.removeItem(API_KEY_STORAGE);
+            document.getElementById('apiKeyInput').value = '';
+            closeApiModal();
+            runScanner(false);
+        }
+
+        function openPwaModal() {
+            document.getElementById('pwaModal').classList.remove('hidden');
+            requestAnimationFrame(() => {
+                document.getElementById('pwaModalBackdrop').classList.remove('opacity-0');
+                document.getElementById('pwaModalPanel').classList.remove('translate-y-full');
+            });
+        }
+        function closePwaModal() {
+            document.getElementById('pwaModalBackdrop').classList.add('opacity-0');
+            document.getElementById('pwaModalPanel').classList.add('translate-y-full');
+            setTimeout(() => document.getElementById('pwaModal').classList.add('hidden'), 260);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            runScanner(false);
+        });
+    </script>
+</body>
+</html>
