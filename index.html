@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>סורק 5% מדורג | ארה״ב + ת״א</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0b0f19">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { background:#0b0f19; color:#f8fafc; font-family:'Heebo',sans-serif; padding-bottom:40px; }
+    </style>
+</head>
+<body class="min-h-screen">
+    <header class="sticky top-0 z-20 bg-[#0b0f19]/90 backdrop-blur border-b border-slate-800 px-4 py-3">
+        <div class="max-w-lg mx-auto flex items-center justify-between">
+            <div>
+                <h1 class="text-base font-extrabold text-white">סורק 5% מדורג (ארה״ב + ת״א)</h1>
+                <p id="metaLine" class="text-[11px] text-slate-400">טוען תוצאות סריקה מדורגת...</p>
+            </div>
+            <div class="flex gap-1.5">
+                <button onclick="setMarketFilter('ALL')" class="mkt-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950" data-mkt="ALL">הכל</button>
+                <button onclick="setMarketFilter('US')" class="mkt-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300" data-mkt="US">US</button>
+                <button onclick="setMarketFilter('TASE')" class="mkt-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300" data-mkt="TASE">ת״א</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-lg mx-auto px-4 pt-4 space-y-3">
+        <section id="stageSummary" class="bg-[#131a2a] border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-300 flex items-center justify-between">
+            <span>שלב 1: סינון יקום · שלב 2: 20 אינדיקטורים + Audit</span>
+            <button onclick="loadStagedData()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-400 font-bold">רענן JSON</button>
+        </section>
+
+        <section id="cardsContainer" class="space-y-3"></section>
+    </main>
+
+    <script>
+        let allPicks = [];
+        let marketFilter = 'ALL';
+
+        function setMarketFilter(mkt) {
+            marketFilter = mkt;
+            document.querySelectorAll('.mkt-btn').forEach(btn => {
+                const active = btn.dataset.mkt === mkt;
+                btn.className = active
+                    ? 'mkt-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950'
+                    : 'mkt-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300';
+            });
+            render();
+        }
+
+        async function loadStagedData() {
+            try {
+                const res = await fetch('./scanner_data.json?t=' + Date.now());
+                if (!res.ok) throw new Error('no json');
+                const data = await res.json();
+                allPicks = data.picks || [];
+                const s = data.universe_summary || {};
+                document.getElementById('metaLine').textContent =
+                    `US: ${s.us_candidates || 0} · ת״א: ${s.tase_candidates || 0} · Audit Top ${allPicks.length}`;
+                render();
+            } catch (_) {
+                document.getElementById('metaLine').textContent = 'לא נמצא scanner_data.json — הרץ את ה-Workflow ב-GitHub';
+            }
+        }
+
+        function render() {
+            const list = marketFilter === 'ALL' ? allPicks : allPicks.filter(p => p.market === marketFilter);
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = list.map(p => {
+                const sym = p.currency === 'ILS' ? '₪' : '$';
+                const target = (p.price * (1 + p.target_pct / 100)).toFixed(2);
+                const stop = (p.price * (1 - p.stop_pct / 100)).toFixed(2);
+                const badgeColor = p.audit_verdict === 'PASS'
+                    ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                    : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+                return `
+                <article class="bg-[#131a2a] border border-slate-800 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">${p.market}</span>
+                                <span class="font-mono font-black text-base text-white">${p.ticker}</span>
+                                <span class="text-xs text-slate-400">${p.name}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-300 font-mono mt-1">
+                                הסכמה: ${p.bull_count}/20 · ATR ${p.atr_pct}% · ציון ${p.audit_score}
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeColor}">AUDIT: ${p.audit_verdict}</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 bg-[#0b0f19] rounded-xl p-2.5 text-xs font-mono border border-slate-800/80">
+                        <div><span class="block text-[10px] text-slate-400 font-sans">כניסה</span>${sym}${p.price.toFixed(2)}</div>
+                        <div><span class="block text-[10px] text-emerald-400 font-sans">יעד +5%</span><span class="text-emerald-400 font-bold">${sym}${target}</span></div>
+                        <div><span class="block text-[10px] text-red-400 font-sans">סטופ -${p.stop_pct}%</span><span class="text-red-400 font-bold">${sym}${stop}</span></div>
+                    </div>
+                    <ul class="space-y-1 text-[11px] text-slate-300">
+                        ${(p.audit_checks || []).map(c => `<li><span class="${c.ok?'text-emerald-400':'text-amber-400'} font-bold">${c.ok?'✓':'!'}</span> ${c.text}</li>`).join('')}
+                    </ul>
+                </article>`;
+            }).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', loadStagedData);
+    </script>
+</body>
+</html>

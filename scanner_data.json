@@ -1,0 +1,144 @@
+{
+  "generated_at": "2026-12-30T00:56:00+02:00",
+  "mode": "staged_us_tase",
+  "universe_summary": {
+    "us_candidates": 18,
+    "tase_candidates": 12,
+    "stage1_passed": 10,
+    "stage2_audited": 5
+  },
+  "picks": [
+    {
+      "rank": 1,
+      "market": "US",
+      "currency": "USD",
+      "ticker": "NVDA",
+      "name": "NVIDIA Corp.",
+      "price": 138.4,
+      "target_pct": 5.0,
+      "stop_pct": 2.4,
+      "atr_pct": 2.1,
+      "bull_count": 17,
+      "audit_score": 93,
+      "audit_verdict": "PASS",
+      "audit_checks": [
+        {
+          "ok": true,
+          "text": "שלמות נתונים: 20/20 אינדיקטורים תקינים ללא NaN."
+        },
+        {
+          "ok": true,
+          "text": "הסכמת אינדיקטורים חזקה (17/20 חיוביים)."
+        },
+        {
+          "ok": true,
+          "text": "אישור נפח וזרימת כסף מוסדי (Volume + CMF)."
+        },
+        {
+          "ok": true,
+          "text": "תנודתיות תומכת יעד 5% בטווח קצר."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "market": "TASE",
+      "currency": "ILS",
+      "ticker": "NICE.TA",
+      "name": "נייס (ת״א)",
+      "price": 612.0,
+      "target_pct": 5.0,
+      "stop_pct": 2.1,
+      "atr_pct": 1.8,
+      "bull_count": 15,
+      "audit_score": 87,
+      "audit_verdict": "PASS",
+      "audit_checks": [
+        {
+          "ok": true,
+          "text": "שלמות נתונים: 20/20 אינדיקטורים תקינים."
+        },
+        {
+          "ok": true,
+          "text": "מגמה חיובית מעל EMA20 ו-VWAP."
+        },
+        {
+          "ok": true,
+          "text": "מרווח נקי מול התנגדות Pivot R1."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "market": "US",
+      "currency": "USD",
+      "ticker": "PLTR",
+      "name": "Palantir Tech.",
+      "price": 76.4,
+      "target_pct": 5.0,
+      "stop_pct": 3.5,
+      "atr_pct": 3.1,
+      "bull_count": 16,
+      "audit_score": 85,
+      "audit_verdict": "WARN",
+      "audit_checks": [
+        {
+          "ok": true,
+          "text": "מומנטום חזק (16/20 חיוביים)."
+        },
+        {
+          "ok": false,
+          "text": "תנודתיות גבוהה (ATR 3.1%): סטופ רחב יחסית."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "market": "TASE",
+      "currency": "ILS",
+      "ticker": "TEVA.TA",
+      "name": "טבע (ת״א)",
+      "price": 74.5,
+      "target_pct": 5.0,
+      "stop_pct": 2.6,
+      "atr_pct": 2.3,
+      "bull_count": 14,
+      "audit_score": 82,
+      "audit_verdict": "PASS",
+      "audit_checks": [
+        {
+          "ok": true,
+          "text": "נפח מסחר תומך פריצה."
+        },
+        {
+          "ok": true,
+          "text": "אישור OBV ו-CMF חיובי."
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "market": "US",
+      "currency": "USD",
+      "ticker": "AVGO",
+      "name": "Broadcom Inc.",
+      "price": 224.8,
+      "target_pct": 5.0,
+      "stop_pct": 2.0,
+      "atr_pct": 1.7,
+      "bull_count": 15,
+      "audit_score": 81,
+      "audit_verdict": "WARN",
+      "audit_checks": [
+        {
+          "ok": true,
+          "text": "מבנה מגמה תקין מעל SMA20."
+        },
+        {
+          "ok": false,
+          "text": "קרבה מסוימת להתנגדות Pivot R1."
+        }
+      ]
+    }
+  ]
+}
