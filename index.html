@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>סורק 5% מדורג • 20 אינדיקטורים</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-inner: #0f172a;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --indigo: #4f46e5;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-top: calc(env(safe-area-inset-top, 16px) + 12px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 24px);
+      padding-left: calc(env(safe-area-inset-left, 12px) + 12px);
+      padding-right: calc(env(safe-area-inset-right, 12px) + 12px);
+      line-height: 1.4;
+    }
+
+    .container { max-width: 640px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .journal-btn {
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filters { display: flex; gap: 6px; }
+
+    .chip {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--green);
+      color: #052e16;
+      border-color: var(--green);
+    }
+
+    .refresh-btn {
+      background: #1e293b;
+      color: var(--green);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stock-id {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .market-badge {
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .symbol {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .company {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .meta-row {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .prices-box {
+      margin-top: 12px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      gap: 8px;
+    }
+
+    .price-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .price-val {
+      font-size: 1rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .val-entry { color: var(--text); }
+    .val-target { color: var(--green); }
+    .val-stop { color: var(--red); }
+
+    .matrix-toggle {
+      margin-top: 12px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .matrix-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .ind-cell {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .ind-cell.bull {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .ind-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ind-val {
+      font-size: 0.7rem;
+      font-weight: 700;
+      direction: ltr;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ind-val.bull { color: var(--green); }
+    .ind-val.neutral { color: var(--amber); }
+    .ind-val.bear { color: var(--red); }
+
+    .card-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-log {
+      flex: 1;
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Journal Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      z-index: 50;
+      padding: calc(env(safe-area-inset-top, 16px) + 12px) 12px calc(env(safe-area-inset-bottom, 16px) + 12px);
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open { display: block; }
+
+    .modal {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h2 { margin: 0; font-size: 1.05rem; }
+
+    .close-btn {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .capital-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      background: var(--card-inner);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .capital-row label { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+
+    .capital-row input {
+      width: 100%;
+      background: #0b1120;
+      border: 1px solid #334155;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sum-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .sum-lbl { font-size: 0.72rem; color: var(--muted); }
+    .sum-val { font-size: 0.95rem; font-weight: 800; margin-top: 2px; direction: ltr; text-align: right; }
+
+    .trade-form {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .trade-form input {
+      width: 100%;
+      background: #0b1120;
+      border: 1px solid #334155;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 0.8rem;
+    }
+
+    .trade-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-buy {
+      flex: 1;
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      border-radius: 9px;
+      padding: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sell {
+      flex: 1;
+      background: var(--red);
+      color: #450a0a;
+      border: none;
+      border-radius: 9px;
+      padding: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .trade-list {
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .trade-item {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+
+    .del-trade {
+      background: transparent;
+      border: none;
+      color: var(--red);
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-wrap">
+        <h1>סורק 5% מדורג • 20 אינדיקטורים</h1>
+        <div class="subtitle" id="statusLine">טוען נתונים...</div>
+      </div>
+      <button class="journal-btn" onclick="openJournal()">יומן 15 טריידים</button>
+    </header>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button class="chip active" data-filter="ALL" onclick="setFilter('ALL', this)">הכל</button>
+        <button class="chip" data-filter="US" onclick="setFilter('US', this)">US</button>
+        <button class="chip" data-filter="TASE" onclick="setFilter('TASE', this)">ת"א</button>
+      </div>
+      <button class="refresh-btn" onclick="loadData(true)">רענן JSON</button>
+    </div>
+
+    <div id="cardsContainer"></div>
+  </div>
+
+  <!-- 15-Trade Portfolio Modal -->
+  <div class="modal-backdrop" id="journalModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>יומן מעקב 15 טריידים (עמלה $7.50 לפעולה • מס 25%)</h2>
+        <button class="close-btn" onclick="closeJournal()">סגור</button>
+      </div>
+
+      <div class="capital-row">
+        <label for="initCapital">הון התחלתי ($):</label>
+        <input type="number" id="initCapital" step="100" value="10000" onchange="saveJournalState()" />
+      </div>
+
+      <div class="summary-grid">
+        <div class="sum-box">
+          <div class="sum-lbl">טריידים בקבוצה</div>
+          <div class="sum-val" id="sumCount">0 / 15</div>
+        </div>
+        <div class="sum-box">
+          <div class="sum-lbl">סה"כ עמלות ($7.50 × פעולה)</div>
+          <div class="sum-val" id="sumFees">$0.00</div>
+        </div>
+        <div class="sum-box">
+          <div class="sum-lbl">רווח/הפסד לפני מס</div>
+          <div class="sum-val" id="sumGross">$0.00</div>
+        </div>
+        <div class="sum-box">
+          <div class="sum-lbl">נטו אחרי 25% מס רווח הון</div>
+          <div class="sum-val" id="sumNet">$0.00</div>
+        </div>
+      </div>
+
+      <div class="trade-form">
+        <input type="text" id="tSymbol" placeholder="סימול (NVDA)" />
+        <input type="number" id="tShares" placeholder="כמות" step="any" />
+        <input type="number" id="tBuy" placeholder="מחיר קנייה" step="any" />
+        <input type="number" id="tSell" placeholder="מחיר מכירה" step="any" />
+      </div>
+
+      <div class="trade-actions">
+        <button class="btn-buy" onclick="addTrade('OPEN')">רישום קנייה (-$7.50)</button>
+        <button class="btn-sell" onclick="addTrade('CLOSED')">סגירת טרייד (-$15.00)</button>
+      </div>
+
+      <div class="trade-list" id="tradeList"></div>
+    </div>
+  </div>
+
+  <script>
+    const INDICATOR_ORDER = [
+      { key: "EMA", label: "EMA" },
+      { key: "SMA", label: "SMA" },
+      { key: "RSI", label: "RSI" },
+      { key: "MACD", label: "MACD" },
+      { key: "Bollinger Bands", label: "Bollinger" },
+      { key: "VWAP", label: "VWAP" },
+      { key: "Supertrend", label: "Supertrend" },
+      { key: "ADX", label: "ADX" },
+      { key: "ATR", label: "ATR" },
+      { key: "Stochastic Oscillator", label: "Stochastic" },
+      { key: "Ichimoku Cloud", label: "Ichimoku" },
+      { key: "OBV", label: "OBV" },
+      { key: "Volume", label: "Volume" },
+      { key: "MFI", label: "MFI" },
+      { key: "CCI", label: "CCI" },
+      { key: "Williams %R", label: "Williams %R" },
+      { key: "ROC", label: "ROC" },
+      { key: "Donchian Channels", label: "Donchian" },
+      { key: "Keltner Channels", label: "Keltner" },
+      { key: "CMF", label: "CMF" }
+    ];
+
+    let allPicks = [];
+    let currentFilter = "ALL";
+    let expandedCards = {};
+
+    function formatPrice(val, market) {
+      const num = Number(val);
+      if (!Number.isFinite(num) || num <= 0) return "$0.00";
+      if (market === "TASE") return "₪" + num.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+      return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function normalizePick(raw) {
+      const symbol = raw.symbol || raw.ticker || raw.code || "N/A";
+      const name = raw.name || raw.company || symbol;
+      const market = (raw.market || (symbol.endsWith(".TA") ? "TASE" : "US")).toUpperCase();
+      const status = raw.status || "PASS";
+      const entry = Number(raw.entry ?? raw.entry_price ?? raw.price ?? 0);
+      const target = Number(raw.target ?? raw.target_price ?? (entry > 0 ? entry * 1.05 : 0));
+      const stop = Number(raw.stop ?? raw.stop_price ?? (entry > 0 ? entry * 0.975 : 0));
+      const atrPct = Number(raw.atr_pct ?? raw.atr ?? 0);
+      const score = raw.score ?? raw.total_score ?? raw.rating ?? null;
+      const indMap = raw.indicators_20 || raw.indicators || raw.metrics || {};
+
+      let bullCount = Number(raw.bull_count ?? 0);
+      if (!bullCount && Object.keys(indMap).length > 0) {
+        bullCount = Object.values(indMap).filter(v => v && (v.bull === true || v.signal === "BUY" || v.signal === "PASS")).length;
+      }
+
+      const stopPct = entry > 0 && stop > 0 ? (((stop - entry) / entry) * 100).toFixed(1) : "-2.5";
+
+      return { symbol, name, market, status, entry, target, stop, atrPct, score, bullCount, indMap, stopPct };
+    }
+
+    async function loadData(bustCache = false) {
+      const statusLine = document.getElementById("statusLine");
+      try {
+        const url = "scanner_data.json" + (bustCache ? "?t=" + Date.now() : "?v=" + Math.floor(Date.now() / 60000));
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const rawPicks = Array.isArray(data.picks) ? data.picks : [];
+        allPicks = rawPicks.map(normalizePick);
+
+        const hasMatrix = allPicks.some(p => Object.keys(p.indMap).length >= 10);
+        const updatedText = data.updated_at ? new Date(data.updated_at).toLocaleString("he-IL", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) : "";
+        statusLine.textContent = hasMatrix
+          ? `נטענו ${allPicks.length} מניות • 20 אינדיקטורים פעילים${updatedText ? " (" + updatedText + ")" : ""}`
+          : `נטענו ${allPicks.length} מניות (JSON חלקי - חסרה מטריצת 20 אינדיקטורים)`;
+
+        renderCards();
+      } catch (err) {
+        statusLine.textContent = "שגיאה בטעינת scanner_data.json: " + err.message;
+      }
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderCards();
+    }
+
+    function toggleMatrix(symbol) {
+      expandedCards[symbol] = !expandedCards[symbol];
+      renderCards();
+    }
+
+    function renderCards() {
+      const container = document.getElementById("cardsContainer");
+      const filtered = allPicks.filter(p => currentFilter === "ALL" || p.market === currentFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">אין מניות להצגה בסינון הנוכחי</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const isOpen = expandedCards[p.symbol] !== false;
+        const scoreText = p.score !== null && p.score !== undefined ? p.score : "-";
+
+        const cellsHtml = INDICATOR_ORDER.map(item => {
+          const entry = p.indMap[item.key] || p.indMap[item.label];
+          if (!entry) {
+            return `
+              <div class="ind-cell">
+                <span class="ind-name">${item.label}</span>
+                <span class="ind-val neutral">ממתין</span>
+              </div>`;
+          }
+          const isBull = entry.bull === true || entry.signal === "BUY" || entry.signal === "PASS";
+          const isBear = entry.signal === "SELL" || entry.bull === false && entry.signal === "BEAR";
+          const cls = isBull ? "bull" : (isBear ? "bear" : "neutral");
+          const displayVal = entry.value ? `${entry.signal || ""} ${entry.value}`.trim() : (entry.signal || "-");
+
+          return `
+            <div class="ind-cell ${isBull ? "bull" : ""}">
+              <span class="ind-name">${item.label}</span>
+              <span class="ind-val ${cls}">${displayVal}</span>
+            </div>`;
+        }).join("");
+
+        return `
+          <div class="card">
+            <div class="card-top">
+              <div class="stock-id">
+                <span class="market-badge">${p.market}</span>
+                <span class="symbol">${p.symbol}</span>
+                <span class="company">${p.name}</span>
+              </div>
+              <span class="status-badge">${p.status}</span>
+            </div>
+
+            <div class="meta-row">
+              <span>הסכמה: <strong>${p.bullCount}/20</strong></span>
+              <span>•</span>
+              <span>ATR ${p.atrPct.toFixed(1)}%</span>
+              <span>•</span>
+              <span>ציון ${scoreText}</span>
+            </div>
+
+            <div class="prices-box">
+              <div>
+                <div class="price-label">כניסה</div>
+                <div class="price-val val-entry">${formatPrice(p.entry, p.market)}</div>
+              </div>
+              <div>
+                <div class="price-label">יעד +5%</div>
+                <div class="price-val val-target">${formatPrice(p.target, p.market)}</div>
+              </div>
+              <div>
+                <div class="price-label">סטופ ${p.stopPct}%</div>
+                <div class="price-val val-stop">${formatPrice(p.stop, p.market)}</div>
+              </div>
+            </div>
+
+            <button class="matrix-toggle" onclick="toggleMatrix('${p.symbol}')">
+              <span>${isOpen ? "▲" : "▼"}</span>
+              <span>מטריצת 20 אינדיקטורים (${p.bullCount}/20)</span>
+            </button>
+
+            ${isOpen ? `<div class="matrix-grid">${cellsHtml}</div>` : ""}
+
+            <div class="card-actions">
+              <button class="btn-log" onclick="prefillTrade('${p.symbol}', ${p.entry}, ${p.target})">+ הוסף ליומן 15 טריידים</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    // Journal State (15 trades, $7.50 per action, 25% capital gains tax)
+    const STORAGE_KEY = "scanner_journal_15_v1";
+
+    function getJournalState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.trades)) return saved;
+      } catch (e) {}
+      return { capital: 10000, trades: [] };
+    }
+
+    function saveJournalState(state) {
+      const current = state || getJournalState();
+      const capInput = document.getElementById("initCapital");
+      if (capInput) current.capital = Number(capInput.value) || 0;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+      renderJournal();
+    }
+
+    function openJournal() {
+      const st = getJournalState();
+      document.getElementById("initCapital").value = st.capital;
+      renderJournal();
+      document.getElementById("journalModal").classList.add("open");
+    }
+
+    function closeJournal() {
+      document.getElementById("journalModal").classList.remove("open");
+    }
+
+    function prefillTrade(symbol, entry, target) {
+      openJournal();
+      const st = getJournalState();
+      const slotAllocation = st.capital > 0 ? st.capital / 15 : 650;
+      const shares = entry > 0 ? Math.max(1, Math.floor(slotAllocation / entry)) : 1;
+      document.getElementById("tSymbol").value = symbol;
+      document.getElementById("tShares").value = shares;
+      document.getElementById("tBuy").value = entry || "";
+      document.getElementById("tSell").value = target || "";
+    }
+
+    function addTrade(mode) {
+      const st = getJournalState();
+      if (st.trades.length >= 15) {
+        alert("הגעת למקסימום 15 טריידים בקבוצה הנוכחית.");
+        return;
+      }
+      const symbol = (document.getElementById("tSymbol").value || "").trim().toUpperCase();
+      const shares = Number(document.getElementById("tShares").value) || 0;
+      const buy = Number(document.getElementById("tBuy").value) || 0;
+      const sell = Number(document.getElementById("tSell").value) || 0;
+
+      if (!symbol || shares <= 0 || buy <= 0) {
+        alert("נא להזין סימול, כמות ומחיר קנייה.");
+        return;
+      }
+
+      const isClosed = mode === "CLOSED" && sell > 0;
+      const fee = isClosed ? 15.0 : 7.5;
+      const rawPnl = isClosed ? (sell - buy) * shares : 0;
+
+      st.trades.push({
+        id: Date.now(),
+        symbol,
+        shares,
+        buy,
+        sell: isClosed ? sell : null,
+        fee,
+        rawPnl,
+        closed: isClosed
+      });
+
+      document.getElementById("tSymbol").value = "";
+      document.getElementById("tShares").value = "";
+      document.getElementById("tBuy").value = "";
+      document.getElementById("tSell").value = "";
+      saveJournalState(st);
+    }
+
+    function deleteTrade(id) {
+      const st = getJournalState();
+      st.trades = st.trades.filter(t => t.id !== id);
+      saveJournalState(st);
+    }
+
+    function renderJournal() {
+      const st = getJournalState();
+      const totalFees = st.trades.reduce((acc, t) => acc + t.fee, 0);
+      const totalRaw = st.trades.reduce((acc, t) => acc + t.rawPnl, 0);
+      const preTax = totalRaw - totalFees;
+      const tax = preTax > 0 ? preTax * 0.25 : 0;
+      const net = preTax - tax;
+
+      document.getElementById("sumCount").textContent = `${st.trades.length} / 15`;
+      document.getElementById("sumFees").textContent = `$${totalFees.toFixed(2)}`;
+      document.getElementById("sumGross").textContent = `${preTax >= 0 ? "+" : ""}$${preTax.toFixed(2)}`;
+      document.getElementById("sumGross").style.color = preTax >= 0 ? "var(--green)" : "var(--red)";
+      document.getElementById("sumNet").textContent = `${net >= 0 ? "+" : ""}$${net.toFixed(2)}`;
+      document.getElementById("sumNet").style.color = net >= 0 ? "var(--green)" : "var(--red)";
+
+      const list = document.getElementById("tradeList");
+      list.innerHTML = st.trades.map(t => {
+        const pnlAfterFee = t.rawPnl - t.fee;
+        const statusStr = t.closed
+          ? `נמכר ב-${t.sell} | נטו לפני מס: ${pnlAfterFee >= 0 ? "+" : ""}$${pnlAfterFee.toFixed(2)}`
+          : `פתוח (${t.shares} @ ${t.buy}) | עמלת קנייה: -$7.50`;
+        return `
+          <div class="trade-item">
+            <div>
+              <strong>${t.symbol}</strong> • ${statusStr}
+            </div>
+            <button class="del-trade" onclick="deleteTrade(${t.id})">✕</button>
+          </div>`;
+      }).join("");
+    }
+
+    loadData(false);
+  </script>
+</body>
+</html>
