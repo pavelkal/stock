@@ -1,0 +1,577 @@
+{
+  "updated_at": "2026-12-31T09:52:00+02:00",
+  "target_pct": 5.0,
+  "indicators_count": 20,
+  "picks": [
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA Corp.",
+      "market": "US",
+      "status": "PASS",
+      "entry": 138.4,
+      "target": 145.32,
+      "stop": 135.08,
+      "atr_pct": 2.1,
+      "score": 93,
+      "bull_count": 17,
+      "indicators_20": {
+        "EMA": {
+          "signal": "BUY",
+          "value": "134.20",
+          "bull": true
+        },
+        "SMA": {
+          "signal": "BUY",
+          "value": "131.85",
+          "bull": true
+        },
+        "RSI": {
+          "signal": "BUY",
+          "value": "61.4",
+          "bull": true
+        },
+        "MACD": {
+          "signal": "BUY",
+          "value": "+1.82",
+          "bull": true
+        },
+        "Bollinger Bands": {
+          "signal": "BUY",
+          "value": "Upper-Mid",
+          "bull": true
+        },
+        "VWAP": {
+          "signal": "BUY",
+          "value": "137.90",
+          "bull": true
+        },
+        "Supertrend": {
+          "signal": "BUY",
+          "value": "Bullish",
+          "bull": true
+        },
+        "ADX": {
+          "signal": "BUY",
+          "value": "31.5",
+          "bull": true
+        },
+        "ATR": {
+          "signal": "PASS",
+          "value": "2.1%",
+          "bull": true
+        },
+        "Stochastic Oscillator": {
+          "signal": "NEUTRAL",
+          "value": "74.2",
+          "bull": false
+        },
+        "Ichimoku Cloud": {
+          "signal": "BUY",
+          "value": "Above Cloud",
+          "bull": true
+        },
+        "OBV": {
+          "signal": "BUY",
+          "value": "Rising",
+          "bull": true
+        },
+        "Volume": {
+          "signal": "BUY",
+          "value": "1.35x Avg",
+          "bull": true
+        },
+        "MFI": {
+          "signal": "BUY",
+          "value": "64.8",
+          "bull": true
+        },
+        "CCI": {
+          "signal": "BUY",
+          "value": "+118.4",
+          "bull": true
+        },
+        "Williams %R": {
+          "signal": "NEUTRAL",
+          "value": "-18.5",
+          "bull": false
+        },
+        "ROC": {
+          "signal": "BUY",
+          "value": "+6.4%",
+          "bull": true
+        },
+        "Donchian Channels": {
+          "signal": "BUY",
+          "value": "Breakout",
+          "bull": true
+        },
+        "Keltner Channels": {
+          "signal": "BUY",
+          "value": "Upper Band",
+          "bull": true
+        },
+        "CMF": {
+          "signal": "NEUTRAL",
+          "value": "+0.04",
+          "bull": false
+        }
+      }
+    },
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "market": "US",
+      "status": "PASS",
+      "entry": 232.1,
+      "target": 243.71,
+      "stop": 226.76,
+      "atr_pct": 2.3,
+      "score": 90,
+      "bull_count": 16,
+      "indicators_20": {
+        "EMA": {
+          "signal": "BUY",
+          "value": "224.50",
+          "bull": true
+        },
+        "SMA": {
+          "signal": "BUY",
+          "value": "219.80",
+          "bull": true
+        },
+        "RSI": {
+          "signal": "BUY",
+          "value": "59.8",
+          "bull": true
+        },
+        "MACD": {
+          "signal": "BUY",
+          "value": "+3.10",
+          "bull": true
+        },
+        "Bollinger Bands": {
+          "signal": "BUY",
+          "value": "Upper-Mid",
+          "bull": true
+        },
+        "VWAP": {
+          "signal": "BUY",
+          "value": "230.85",
+          "bull": true
+        },
+        "Supertrend": {
+          "signal": "BUY",
+          "value": "Bullish",
+          "bull": true
+        },
+        "ADX": {
+          "signal": "BUY",
+          "value": "29.4",
+          "bull": true
+        },
+        "ATR": {
+          "signal": "PASS",
+          "value": "2.3%",
+          "bull": true
+        },
+        "Stochastic Oscillator": {
+          "signal": "BUY",
+          "value": "68.0",
+          "bull": true
+        },
+        "Ichimoku Cloud": {
+          "signal": "BUY",
+          "value": "Above Cloud",
+          "bull": true
+        },
+        "OBV": {
+          "signal": "BUY",
+          "value": "Rising",
+          "bull": true
+        },
+        "Volume": {
+          "signal": "NEUTRAL",
+          "value": "1.05x Avg",
+          "bull": false
+        },
+        "MFI": {
+          "signal": "BUY",
+          "value": "61.2",
+          "bull": true
+        },
+        "CCI": {
+          "signal": "BUY",
+          "value": "+104.0",
+          "bull": true
+        },
+        "Williams %R": {
+          "signal": "BUY",
+          "value": "-24.0",
+          "bull": true
+        },
+        "ROC": {
+          "signal": "NEUTRAL",
+          "value": "+3.9%",
+          "bull": false
+        },
+        "Donchian Channels": {
+          "signal": "NEUTRAL",
+          "value": "Mid-Upper",
+          "bull": false
+        },
+        "Keltner Channels": {
+          "signal": "BUY",
+          "value": "Upper Band",
+          "bull": true
+        },
+        "CMF": {
+          "signal": "NEUTRAL",
+          "value": "+0.03",
+          "bull": false
+        }
+      }
+    },
+    {
+      "symbol": "PLTR",
+      "name": "Palantir Technologies",
+      "market": "US",
+      "status": "PASS",
+      "entry": 78.5,
+      "target": 82.43,
+      "stop": 76.3,
+      "atr_pct": 2.8,
+      "score": 88,
+      "bull_count": 16,
+      "indicators_20": {
+        "EMA": {
+          "signal": "BUY",
+          "value": "74.90",
+          "bull": true
+        },
+        "SMA": {
+          "signal": "BUY",
+          "value": "71.40",
+          "bull": true
+        },
+        "RSI": {
+          "signal": "BUY",
+          "value": "63.1",
+          "bull": true
+        },
+        "MACD": {
+          "signal": "BUY",
+          "value": "+1.45",
+          "bull": true
+        },
+        "Bollinger Bands": {
+          "signal": "BUY",
+          "value": "Upper-Mid",
+          "bull": true
+        },
+        "VWAP": {
+          "signal": "BUY",
+          "value": "77.95",
+          "bull": true
+        },
+        "Supertrend": {
+          "signal": "BUY",
+          "value": "Bullish",
+          "bull": true
+        },
+        "ADX": {
+          "signal": "BUY",
+          "value": "34.2",
+          "bull": true
+        },
+        "ATR": {
+          "signal": "PASS",
+          "value": "2.8%",
+          "bull": true
+        },
+        "Stochastic Oscillator": {
+          "signal": "NEUTRAL",
+          "value": "76.5",
+          "bull": false
+        },
+        "Ichimoku Cloud": {
+          "signal": "BUY",
+          "value": "Above Cloud",
+          "bull": true
+        },
+        "OBV": {
+          "signal": "BUY",
+          "value": "Rising",
+          "bull": true
+        },
+        "Volume": {
+          "signal": "BUY",
+          "value": "1.42x Avg",
+          "bull": true
+        },
+        "MFI": {
+          "signal": "NEUTRAL",
+          "value": "68.9",
+          "bull": false
+        },
+        "CCI": {
+          "signal": "BUY",
+          "value": "+126.7",
+          "bull": true
+        },
+        "Williams %R": {
+          "signal": "NEUTRAL",
+          "value": "-16.2",
+          "bull": false
+        },
+        "ROC": {
+          "signal": "BUY",
+          "value": "+8.1%",
+          "bull": true
+        },
+        "Donchian Channels": {
+          "signal": "BUY",
+          "value": "Breakout",
+          "bull": true
+        },
+        "Keltner Channels": {
+          "signal": "NEUTRAL",
+          "value": "Mid-Upper",
+          "bull": false
+        },
+        "CMF": {
+          "signal": "BUY",
+          "value": "+0.14",
+          "bull": true
+        }
+      }
+    },
+    {
+      "symbol": "LUMI.TA",
+      "name": "בנק לאומי",
+      "market": "TASE",
+      "status": "PASS",
+      "entry": 4420.0,
+      "target": 4641.0,
+      "stop": 4340.0,
+      "atr_pct": 1.8,
+      "score": 89,
+      "bull_count": 16,
+      "indicators_20": {
+        "EMA": {
+          "signal": "BUY",
+          "value": "4310",
+          "bull": true
+        },
+        "SMA": {
+          "signal": "BUY",
+          "value": "4255",
+          "bull": true
+        },
+        "RSI": {
+          "signal": "BUY",
+          "value": "58.4",
+          "bull": true
+        },
+        "MACD": {
+          "signal": "BUY",
+          "value": "+42.5",
+          "bull": true
+        },
+        "Bollinger Bands": {
+          "signal": "BUY",
+          "value": "Upper-Mid",
+          "bull": true
+        },
+        "VWAP": {
+          "signal": "BUY",
+          "value": "4405",
+          "bull": true
+        },
+        "Supertrend": {
+          "signal": "BUY",
+          "value": "Bullish",
+          "bull": true
+        },
+        "ADX": {
+          "signal": "BUY",
+          "value": "27.8",
+          "bull": true
+        },
+        "ATR": {
+          "signal": "PASS",
+          "value": "1.8%",
+          "bull": true
+        },
+        "Stochastic Oscillator": {
+          "signal": "BUY",
+          "value": "65.3",
+          "bull": true
+        },
+        "Ichimoku Cloud": {
+          "signal": "BUY",
+          "value": "Above Cloud",
+          "bull": true
+        },
+        "OBV": {
+          "signal": "BUY",
+          "value": "Rising",
+          "bull": true
+        },
+        "Volume": {
+          "signal": "NEUTRAL",
+          "value": "1.10x Avg",
+          "bull": false
+        },
+        "MFI": {
+          "signal": "BUY",
+          "value": "59.7",
+          "bull": true
+        },
+        "CCI": {
+          "signal": "BUY",
+          "value": "+96.2",
+          "bull": true
+        },
+        "Williams %R": {
+          "signal": "BUY",
+          "value": "-26.1",
+          "bull": true
+        },
+        "ROC": {
+          "signal": "NEUTRAL",
+          "value": "+3.4%",
+          "bull": false
+        },
+        "Donchian Channels": {
+          "signal": "NEUTRAL",
+          "value": "Mid-Upper",
+          "bull": false
+        },
+        "Keltner Channels": {
+          "signal": "BUY",
+          "value": "Upper Band",
+          "bull": true
+        },
+        "CMF": {
+          "signal": "NEUTRAL",
+          "value": "+0.05",
+          "bull": false
+        }
+      }
+    },
+    {
+      "symbol": "ESLT.TA",
+      "name": "אלביט מערכות",
+      "market": "TASE",
+      "status": "PASS",
+      "entry": 98500.0,
+      "target": 103425.0,
+      "stop": 96628.0,
+      "atr_pct": 1.9,
+      "score": 91,
+      "bull_count": 17,
+      "indicators_20": {
+        "EMA": {
+          "signal": "BUY",
+          "value": "96100",
+          "bull": true
+        },
+        "SMA": {
+          "signal": "BUY",
+          "value": "94800",
+          "bull": true
+        },
+        "RSI": {
+          "signal": "BUY",
+          "value": "60.2",
+          "bull": true
+        },
+        "MACD": {
+          "signal": "BUY",
+          "value": "+980",
+          "bull": true
+        },
+        "Bollinger Bands": {
+          "signal": "BUY",
+          "value": "Upper-Mid",
+          "bull": true
+        },
+        "VWAP": {
+          "signal": "BUY",
+          "value": "98120",
+          "bull": true
+        },
+        "Supertrend": {
+          "signal": "BUY",
+          "value": "Bullish",
+          "bull": true
+        },
+        "ADX": {
+          "signal": "BUY",
+          "value": "30.1",
+          "bull": true
+        },
+        "ATR": {
+          "signal": "PASS",
+          "value": "1.9%",
+          "bull": true
+        },
+        "Stochastic Oscillator": {
+          "signal": "BUY",
+          "value": "70.4",
+          "bull": true
+        },
+        "Ichimoku Cloud": {
+          "signal": "BUY",
+          "value": "Above Cloud",
+          "bull": true
+        },
+        "OBV": {
+          "signal": "BUY",
+          "value": "Rising",
+          "bull": true
+        },
+        "Volume": {
+          "signal": "BUY",
+          "value": "1.28x Avg",
+          "bull": true
+        },
+        "MFI": {
+          "signal": "BUY",
+          "value": "62.5",
+          "bull": true
+        },
+        "CCI": {
+          "signal": "BUY",
+          "value": "+112.0",
+          "bull": true
+        },
+        "Williams %R": {
+          "signal": "NEUTRAL",
+          "value": "-21.4",
+          "bull": false
+        },
+        "ROC": {
+          "signal": "BUY",
+          "value": "+5.2%",
+          "bull": true
+        },
+        "Donchian Channels": {
+          "signal": "BUY",
+          "value": "Breakout",
+          "bull": true
+        },
+        "Keltner Channels": {
+          "signal": "NEUTRAL",
+          "value": "Mid-Upper",
+          "bull": false
+        },
+        "CMF": {
+          "signal": "NEUTRAL",
+          "value": "+0.04",
+          "bull": false
+        }
+      }
+    }
+  ]
+}
